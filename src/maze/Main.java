@@ -34,7 +34,15 @@ public class Main extends org.amoslabs.learning.GameActivity {
     void chooseLevel() {
       String[] labels = new String[Game.COUNT];
       for (int i = 0; i < labels.length; i++)
-        labels[i] = "Level " + (i + 1) + "    ·    " + Game.SIZES[i] + " × " + Game.SIZES[i];
+        labels[i] =
+            "Level "
+                + (i + 1)
+                + "   ·   "
+                + Game.name(i)
+                + "   ·   "
+                + Game.size(i)
+                + " × "
+                + Game.size(i);
       new android.app.AlertDialog.Builder(Main.this)
           .setTitle("Choose a maze")
           .setSingleChoiceItems(
@@ -54,14 +62,7 @@ public class Main extends org.amoslabs.learning.GameActivity {
     }
 
     void load(boolean practice) {
-      if (!practice) g = new Game(level);
-      else {
-        Game old = g;
-        for (int i = 0; i < 8; i++) {
-          g = new Game(level, random.nextLong());
-          if (old == null || !java.util.Arrays.equals(old.toward, g.toward)) break;
-        }
-      }
+      g = practice ? Game.practice(level, random, g) : new Game(level);
       cell = 624f / g.n;
       pointer = -1;
       hint = false;
@@ -105,17 +106,19 @@ public class Main extends org.amoslabs.learning.GameActivity {
       c.translate(dx, dy);
       c.scale(z, z);
       label(c, "Star Maze", 147, 56, 40, ink);
+      label(c, Game.name(level), 147, 106, 25, green);
       button(c, 355, 23, 78, "−", false);
       button(c, 603, 23, 78, "+", false);
       label(c, "Level " + (level + 1), 519, 60, 30, ink);
       paint(0xfffff8e8, 0);
       c.drawRoundRect(48, 151, 672, 775, 8, 8, p);
-      paint(ink, 8);
+      paint(ink, Math.min(8, cell * .11f));
       c.drawRoundRect(48, 151, 672, 775, 8, 8, p);
-      for (int i = 0; i <= g.end; i++) {
+      for (int i = 0; i < g.toward.length; i++) {
         float a = x(i), b = y(i), r = cell / 2;
-        if (i % g.n < g.n - 1 && !g.open[i][i + 1]) c.drawLine(a + r, b - r, a + r, b + r, p);
-        if (i + g.n <= g.end && !g.open[i][i + g.n]) c.drawLine(a - r, b + r, a + r, b + r, p);
+        if (i % g.n < g.n - 1 && !g.open(i, i + 1)) c.drawLine(a + r, b - r, a + r, b + r, p);
+        if (i + g.n < g.toward.length && !g.open(i, i + g.n))
+          c.drawLine(a - r, b + r, a + r, b + r, p);
       }
       paint(green, Math.min(24, cell * .19f));
       int last = 0;
@@ -124,7 +127,7 @@ public class Main extends org.amoslabs.learning.GameActivity {
         last = i;
       }
       paint(green, 0);
-      c.drawCircle(x(0), y(0), 12, p);
+      c.drawCircle(x(0), y(0), Math.min(12, cell * .2f), p);
       float radius = Math.min(41, cell * .32f);
       if (!g.won()) {
         paint(green, 0);
@@ -144,13 +147,15 @@ public class Main extends org.amoslabs.learning.GameActivity {
       star.close();
       paint(gold, 0);
       c.drawPath(star, p);
-      paint(ink, 4);
+      paint(ink, Math.min(4, cell * .065f));
       c.drawPath(star, p);
       if (hint && !g.won()) {
         int next = g.toward[last];
         c.save();
         c.translate((x(next) + x(last)) / 2, (y(next) + y(last)) / 2);
         c.rotate((float) Math.toDegrees(Math.atan2(y(next) - y(last), x(next) - x(last))));
+        float scale = Math.min(1, cell / 44);
+        c.scale(scale, scale);
         paint(ink, 8);
         c.drawLine(-9, -12, 6, 0, p);
         c.drawLine(-9, 12, 6, 0, p);

@@ -15,7 +15,13 @@ Six offline games in one Android app for shared tablets. Pick a tile to start. T
 
 <img src="docs/snake.png" width="280" alt="Snake and four-way pad"> <img src="docs/maze.png" width="280" alt="Maze with a partial path and hint">
 
-Star Maze has 100 repeatable numbered puzzles. Tap the level number to jump to any puzzle. Small groups share a difficulty so kids can practice before the next increase. Solutions grow from 4 steps and 1 turn on a 3×3 board to 26 steps and 13 turns on a 9×9 board. Branches add choices without shortcuts. Restart clears the trail. New maze generates another puzzle at the same level. The selected level and Snake high score are stored on the device.
+Star Maze has 200 numbered puzzles. Tap the level number to jump to a board. The groups are Beginner (1–10), Explorer (11–30), Adventurer (31–60), Thinker (61–90), Detective (91–120), Expert (121–150), Master (151–180) and Champion (181–200). Grids grow from 3×3 to 18×18. Version 1.4 keeps the selected number but replaces the old layouts.
+
+![One maze from each group](docs/maze-levels.png)
+
+The Growing Tree generator starts at the star and mixes newest-cell and random-cell selection. The offline selector considers 192,000 candidates. Scores increase across the pack based on moves, turns, steps away from the star, branch depth, forks with detours of at least three steps and bends just past junctions. These are estimates of difficulty. New maze samples up to 32 layouts for a similar score. To reproduce the pack after running tests, run `javac -cp build/tests -d build/tests tools/Select.java` and `java -cp build/tests local.maze.Select > build/Boards.java`, then compare with `src/maze/Boards.java`.
+
+Restart clears the trail. The selected level and Snake high score are stored on the device.
 
 ## Installation and data
 
