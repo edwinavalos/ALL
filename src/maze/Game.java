@@ -3,9 +3,50 @@ package local.maze;
 import java.util.*;
 
 final class Game {
-  static final int[] SIZES = {3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8};
-  static final int[] STEPS = {4, 4, 6, 6, 8, 10, 12, 14, 16, 18, 20, 24};
-  static final int[] TURNS = {1, 2, 2, 3, 4, 5, 5, 6, 7, 8, 9, 11};
+  static final int COUNT = 100;
+  static final int[] SIZES = new int[COUNT], STEPS = new int[COUNT], TURNS = new int[COUNT];
+
+  static {
+    // Last level in group, board width, solution length, changes of direction.
+    int i = 0;
+    for (int[] group :
+        new int[][] {
+          {2, 3, 4, 1},
+          {4, 3, 4, 2},
+          {7, 4, 6, 2},
+          {10, 4, 6, 3},
+          {13, 4, 6, 4},
+          {17, 5, 8, 4},
+          {21, 5, 8, 5},
+          {25, 5, 10, 5},
+          {30, 6, 12, 5},
+          {35, 6, 12, 6},
+          {40, 6, 14, 6},
+          {45, 7, 14, 7},
+          {50, 7, 16, 7},
+          {55, 7, 16, 8},
+          {60, 7, 18, 8},
+          {65, 8, 18, 9},
+          {70, 8, 20, 9},
+          {75, 8, 20, 10},
+          {80, 8, 22, 10},
+          {85, 9, 22, 11},
+          {90, 9, 24, 11},
+          {95, 9, 24, 12},
+          {100, 9, 26, 13}
+        }) {
+      while (i < group[0]) {
+        SIZES[i] = group[1];
+        STEPS[i] = group[2];
+        TURNS[i++] = group[3];
+      }
+    }
+  }
+
+  Game(int level) {
+    this(level, 0x414c51L + level * 1000003L);
+  }
+
   final int n, end;
   final boolean[][] open;
   final int[] toward;

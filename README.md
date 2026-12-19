@@ -15,7 +15,7 @@ Six offline games in one Android app for shared tablets. Pick a tile to start. T
 
 <img src="docs/snake.png" width="280" alt="Snake and four-way pad"> <img src="docs/maze.png" width="280" alt="Maze with a partial path and hint">
 
-Star Maze has 12 levels. Each board starts with a random path of prescribed length and turn count, then adds branches without shortcuts. Restart clears the trail. New maze generates another puzzle at the same level. The selected level and Snake high score are stored on the device.
+Star Maze has 100 repeatable numbered puzzles. Tap the level number to jump to any puzzle. Small groups share a difficulty so kids can practice before the next increase. Solutions grow from 4 steps and 1 turn on a 3×3 board to 26 steps and 13 turns on a 9×9 board. Branches add choices without shortcuts. Restart clears the trail. New maze generates another puzzle at the same level. The selected level and Snake high score are stored on the device.
 
 ## Installation and data
 

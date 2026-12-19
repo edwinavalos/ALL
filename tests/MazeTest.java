@@ -2,10 +2,18 @@ package local.maze;
 
 public class MazeTest {
   public static void main(String[] args) {
-    for (int level = 0; level < 12; level++) {
+    assert Game.COUNT >= 100;
+    java.util.Set<String> boards = new java.util.HashSet<>();
+    for (int level = 0; level < Game.COUNT; level++) {
+      if (level > 0) {
+        assert Game.SIZES[level] >= Game.SIZES[level - 1];
+        assert Game.STEPS[level] >= Game.STEPS[level - 1];
+        assert Game.TURNS[level] >= Game.TURNS[level - 1];
+      }
       int min = 100, max = 0, least = 100, most = 0;
-      for (int seed = 0; seed < 100; seed++) {
-        Game g = new Game(level, seed);
+      for (int seed = -1; seed < 100; seed++) {
+        Game g = seed < 0 ? new Game(level) : new Game(level, seed);
+        if (seed < 0) assert boards.add(java.util.Arrays.toString(g.toward)) : level;
         for (int i = 0; i <= g.end; i++) {
           int j = i;
           for (int k = 0; j != g.end; k++) {

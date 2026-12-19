@@ -31,11 +31,36 @@ public class Main extends org.amoslabs.learning.GameActivity {
       load();
     }
 
+    void chooseLevel() {
+      String[] labels = new String[Game.COUNT];
+      for (int i = 0; i < labels.length; i++)
+        labels[i] = "Level " + (i + 1) + "    ·    " + Game.SIZES[i] + " × " + Game.SIZES[i];
+      new android.app.AlertDialog.Builder(Main.this)
+          .setTitle("Choose a maze")
+          .setSingleChoiceItems(
+              labels,
+              level,
+              (dialog, index) -> {
+                level = index;
+                load();
+                dialog.dismiss();
+              })
+          .setNegativeButton("Cancel", null)
+          .show();
+    }
+
     void load() {
-      Game old = g;
-      for (int i = 0; i < 8; i++) {
-        g = new Game(level, random.nextLong());
-        if (old == null || !java.util.Arrays.equals(old.toward, g.toward)) break;
+      load(false);
+    }
+
+    void load(boolean practice) {
+      if (!practice) g = new Game(level);
+      else {
+        Game old = g;
+        for (int i = 0; i < 8; i++) {
+          g = new Game(level, random.nextLong());
+          if (old == null || !java.util.Arrays.equals(old.toward, g.toward)) break;
+        }
       }
       cell = 624f / g.n;
       pointer = -1;
@@ -147,7 +172,12 @@ public class Main extends org.amoslabs.learning.GameActivity {
       button(c, 40, 860, 170, "Restart", false);
       button(c, 226, 860, 218, "New maze", false);
       button(
-          c, 460, 860, 220, g.won() ? (level == 11 ? "Play again" : "Next level") : "Hint", true);
+          c,
+          460,
+          860,
+          220,
+          g.won() ? (level == Game.COUNT - 1 ? "Play again" : "Next level") : "Hint",
+          true);
       c.restore();
     }
 
@@ -179,7 +209,8 @@ public class Main extends org.amoslabs.learning.GameActivity {
             level--;
             load();
           }
-          if (a >= 603 && a <= 681 && level < 11) {
+          if (a > 433 && a < 603) chooseLevel();
+          if (a >= 603 && a <= 681 && level < Game.COUNT - 1) {
             level++;
             load();
           }
@@ -190,11 +221,14 @@ public class Main extends org.amoslabs.learning.GameActivity {
             hint = false;
             invalidate();
           }
-          if (a >= 226 && a <= 444) load();
+          if (a >= 226 && a <= 444) load(true);
           if (a >= 460 && a <= 680) {
             if (g.won()) {
-              level = Math.min(level + 1, 11);
-              load();
+              if (level == Game.COUNT - 1) load(true);
+              else {
+                level++;
+                load();
+              }
             } else {
               hint = true;
               invalidate();
