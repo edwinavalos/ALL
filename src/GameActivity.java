@@ -23,8 +23,8 @@ public abstract class GameActivity extends Activity {
     home.setAllCaps(false);
     home.setTypeface(Typeface.DEFAULT_BOLD);
     home.setTextSize(17);
-    home.setBackgroundColor(0xffe4f4ee);
-    home.setTextColor(0xff124f48);
+    home.setBackgroundColor(0xfffff0cf);
+    home.setTextColor(0xff2b2058);
     home.setOnClickListener(v -> finish());
     root.addView(home, -1, Math.round(48 * getResources().getDisplayMetrics().density));
     root.addView(game, new LinearLayout.LayoutParams(-1, 0, 1));

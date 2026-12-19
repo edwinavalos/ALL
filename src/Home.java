@@ -9,7 +9,7 @@ import android.view.*;
 import android.widget.*;
 
 public class Home extends Activity {
-  static final int INK = 0xff173448;
+  static final int INK = 0xff2b2058;
   final String[] names = {"Letter Trail", "Number Dots", "Ink Tic Tac Toe", "Pip’s Parcels"};
   final String[] captions = {
     "Trace letters and digits",
@@ -100,11 +100,11 @@ public class Home extends Activity {
       c.save();
       c.translate(dx, dy);
       c.scale(scale, scale);
-      android.graphics.drawable.Drawable icon = getDrawable(R.drawable.all_icon);
-      icon.setBounds(50, 63, 128, 141);
+      android.graphics.drawable.Drawable icon = getDrawable(R.drawable.all_mark);
+      icon.setBounds(36, 42, 244, 199);
       icon.draw(c);
-      label(c, "Amos Labs Learning", 412, 121, 53, true);
-      label(c, "Choose a game", 360, 199, 31, false);
+      label(c, "Amos Labs Learning", 472, 111, 42, true);
+      label(c, "Choose a game", 399, 163, 29, false);
       c.restore();
     }
   }

@@ -15,6 +15,8 @@ Four offline games in one Android app for shared tablets. Pick a tile to start. 
 
 The app runs on Android 13 and newer under the package name `org.amoslabs.learning`. The APK contains all four games and their audio. No standalone installs or network permissions are required. The original apps can remain installed. Android keeps their data separate, so previous progress and settings do not transfer automatically.
 
+See the [Retro Arcade brand assets](brand/) for reusable logos and colors.
+
 ## Development
 
 Use JDK 17, Bash, zip, Android SDK Platform 36.1 and Build Tools 37.0.0. Set ANDROID_HOME if the SDK is outside the default macOS location.
