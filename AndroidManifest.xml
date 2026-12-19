@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.amoslabs.learning" android:versionCode="2" android:versionName="1.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.amoslabs.learning" android:versionCode="3" android:versionName="1.2">
   <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="37"/>
   <application android:label="Amos Labs Learning" android:icon="@drawable/all_icon" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false">
     <activity android:name=".Home" android:exported="true" android:screenOrientation="portrait">
@@ -11,5 +11,7 @@
     <activity android:name="local.numberdots.Main" android:exported="false" android:screenOrientation="portrait"/>
     <activity android:name="local.inkthree.Main" android:exported="false" android:screenOrientation="portrait"/>
     <activity android:name="local.pipparcels.Main" android:exported="false" android:screenOrientation="portrait"/>
+    <activity android:name="local.snake.Main" android:exported="false" android:screenOrientation="portrait"/>
+    <activity android:name="local.maze.Main" android:exported="false" android:screenOrientation="portrait"/>
   </application>
 </manifest>

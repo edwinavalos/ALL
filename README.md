@@ -1,8 +1,8 @@
 # ALL · Amos Labs Learning
 
-Four offline games in one Android app for shared tablets. Pick a tile to start. Tap **All games** at the top of any activity to return.
+Six offline games in one Android app for shared tablets. Pick a tile to start. Tap **All games** at the top of any activity to return.
 
-<img src="docs/launcher.png" width="340" alt="Amos Labs Learning with four illustrated game tiles">
+<img src="docs/launcher.png" width="340" alt="Amos Labs Learning with six illustrated game tiles">
 
 | Game | How to play | Source |
 | --- | --- | --- |
@@ -10,10 +10,16 @@ Four offline games in one Android app for shared tablets. Pick a tile to start. 
 | Number Dots | Tap in ascending or descending order. Tap 10 on the bottom line to set a range within 0–20. | [Number Dots](src/number-dots) |
 | Ink Tic Tac Toe | Share one board. Draw two crossing diagonals for X or a loop for O. | [Ink Tic Tac Toe](src/ink-three) |
 | Pip’s Parcels | Push boxes onto stars. Levels offers 12 puzzles and an option to keep arrows on. | [Pip’s Parcels](src/pip-parcels) |
+| Apple Snake | Tap the arrows to steer. Apples grow your snake. Edges wrap around, and hitting your tail ends the round. The center button pauses or resumes. | [Snake](src/snake) |
+| Star Maze | Trace from the green circle to the star. Backtrack to erase, or tap Hint for the next move. Use + and − to adjust difficulty. | [Maze](src/maze) |
+
+<img src="docs/snake.png" width="280" alt="Snake and four-way pad"> <img src="docs/maze.png" width="280" alt="Maze with a partial path and hint">
+
+Star Maze has 12 levels. Each board starts with a random path of prescribed length and turn count, then adds branches without shortcuts. Restart clears the trail. New maze generates another puzzle at the same level. The selected level and Snake high score are stored on the device.
 
 ## Installation and data
 
-The app runs on Android 13 and newer under the package name `org.amoslabs.learning`. The APK contains all four games and their audio. No standalone installs or network permissions are required. The original apps can remain installed. Android keeps their data separate, so previous progress and settings do not transfer automatically.
+The app runs on Android 13 and newer under the package name `org.amoslabs.learning`. The APK contains all six games and their audio. No standalone installs or network permissions are required. The original apps can remain installed. Android keeps their data separate, so previous progress and settings do not transfer automatically.
 
 See the [Retro Arcade brand assets](brand/) for reusable logos and colors.
 
@@ -23,7 +29,7 @@ Use JDK 17, Bash, zip, Android SDK Platform 36.1 and Build Tools 37.0.0. Set AND
 
 - Run `./build.sh` to create and verify a development build named ALL.apk. Keep the signing key for updates. The build uses the local Android debug keystore or creates a fallback key in build/.
 - Run `./test.sh` for the board layout, game logic and puzzle solver tests.
-- On an emulator, open all four tiles, test the controls, and use **All games** to return after each activity. Check Letter Trail audio, stroke feedback and replay manually.
+- On an emulator, open all six tiles, test the controls, and use **All games** to return after each activity. Check Letter Trail audio, stroke feedback and replay manually.
 
 [Home.java](src/Home.java) launches the games. [GameActivity.java](src/GameActivity.java) provides shared navigation. Game activities are internal to the APK. Shared assets are in [res](res). The offline speech clips were synthesized with Kokoro Heart.
 
