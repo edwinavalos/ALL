@@ -43,4 +43,4 @@ Use JDK 17, Bash, zip, Android SDK Platform 36.1 and Build Tools 37.0.0. Set AND
 
 Development continues here. The original standalone builds are preserved in [letter-teacher](https://github.com/edwinavalos/letter-teacher), [number-dots](https://github.com/edwinavalos/number-dots), [ink-three](https://github.com/edwinavalos/ink-three) and [pip-parcels](https://github.com/edwinavalos/pip-parcels).
 
-[MIT license](LICENSE)
+[MITNC-1.0 license](LICENSE)
